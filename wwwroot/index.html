@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Passkeys / WebAuthn en ASP.NET Core</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>Sistema de Autenticación de Próxima Generación</h1>
+      <p>
+        Puede elegir registrar una nueva passkey
+        o iniciar sesión con una passkey ya registrada.
+      </p>
+    </section>
+
+    <section class="card selector-card">
+      <h2>¿Qué deseas hacer?</h2>
+      <div class="action-selector" role="tablist" aria-label="Seleccionar acción">
+        <button id="showRegister" class="secondary active" type="button">Registrar passkey</button>
+        <button id="showLogin" class="secondary" type="button">Iniciar sesión</button>
+      </div>
+    </section>
+
+    <section id="registerPanel" class="card form-panel">
+      <h2>Registrar passkey</h2>
+      <p class="muted">
+        Crea una credencial vinculada a este sitio. Puedes usar Windows Hello, PIN,
+        huella, biometría o una llave física FIDO2.
+      </p>
+
+      <label for="registerUsername">Usuario</label>
+      <input id="registerUsername" autocomplete="username" placeholder="ejemplo: juan" />
+
+      <label for="displayName">Nombre visible</label>
+      <input id="displayName" autocomplete="name" placeholder="ejemplo: Juan Perez" />
+
+      <label for="authenticatorAttachment">Tipo de autenticador</label>
+      <select id="authenticatorAttachment">
+        <option value="">Automático</option>
+        <option value="platform">Biometría/PIN del dispositivo</option>
+        <option value="cross-platform">Llave física FIDO2</option>
+      </select>
+
+      <button id="btnRegister" type="button">Registrar passkey</button>
+    </section>
+
+    <section id="loginPanel" class="card form-panel hidden">
+      <h2>Iniciar sesión</h2>
+      <p class="muted">
+        Ingresa el usuario registrado y confirma el acceso con tu passkey.
+        Si el inicio de sesión es correcto, serás enviado a la página de bienvenida.
+      </p>
+
+      <label for="loginUsername">Usuario</label>
+      <input id="loginUsername" autocomplete="username" placeholder="ejemplo: juan" />
+      <button id="btnLogin" type="button">Ingresar con passkey</button>
+    </section>
+
+    <section class="card full">
+      <h2>Resultado</h2>
+      <pre id="output">Listo para probar.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
